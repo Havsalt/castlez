@@ -81,7 +81,7 @@ class Tower(TextCollider, Sprite):
     ]
 
 
-class Gate(TextCollider, Sprite):
+class Gate(Sprite, TextCollider):
     transparency = " "
     texture = [
         " #.#.#.#.# ",
@@ -119,6 +119,9 @@ class Castle(Node2D):
         )
         self._watch_for: list[Knight] = list(watch_for)
         self._entries: list[MagicGate] = []
+
+    def look_at(self, location: Vec2) -> None:
+        self.global_rotation = -self.global_position.angle_to(location)
 
     def update(self) -> None:
         for node in self._watch_for:
@@ -200,17 +203,16 @@ class Game(Engine):
             z_index=1,
             color=colex.SLATE_BLUE,
         )
-        # self.castle3.tower_right2 = Tower(
-        #     self.castle3,
-        #     position=Vec2(12, -3),
-        #     color=self.castle3.tower_right.color,
-        # )  # type: ignore
-        # self.castle3.tower_right3 = Tower(
-        #     self.castle3,
-        #     x=18,
-        #     y=-1,
-        #     color=self.castle3.color,
-        # )
+        Tower(
+            self.castle3,
+            position=Vec2(12, -3),
+            color=self.castle3.tower_right.color,
+        )
+        Tower(
+            self.castle3,
+            position=Vec2(18, -1),
+            color=self.castle3.tower_right.color,
+        )
         self.decoration = Sprite(
             self.castle1,
             position=Vec2(-1, -3),
